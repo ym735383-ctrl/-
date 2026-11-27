@@ -1,0 +1,267 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and localized app preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "User email address" },
+        "activeHouseholdId": { "type": "string", "description": "Currently selected household ID" },
+        "language": { "type": "string", "enum": ["ar", "en"] },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "numeralStyle": { "type": "string", "enum": ["WESTERN", "EASTERN"] },
+        "currency": { "type": "string", "description": "ISO currency code e.g. SAR, AED, USD" },
+        "useHijri": { "type": "boolean" },
+        "defaultAdults": { "type": "integer" },
+        "defaultChildren": { "type": "integer" },
+        "expiryAlertDays": { "type": "integer" },
+        "quietHoursEnabled": { "type": "boolean" },
+        "quietStartHour": { "type": "integer" },
+        "quietEndHour": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "language", "themeMode", "numeralStyle", "currency", "useHijri", "defaultAdults", "defaultChildren", "expiryAlertDays", "quietHoursEnabled", "quietStartHour", "quietEndHour", "createdAt", "updatedAt"]
+    },
+    "Household": {
+      "title": "Household",
+      "description": "Shared household workspace with members, roles, and defaults",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "editorUids": { "type": "array" },
+        "memberRoles": { "type": "object" },
+        "memberNames": { "type": "object" },
+        "adultCount": { "type": "integer" },
+        "childCount": { "type": "integer" },
+        "currency": { "type": "string" },
+        "useHijri": { "type": "boolean" },
+        "dietaryPrefs": { "type": "array" },
+        "allergens": { "type": "array" },
+        "zeroWasteStreakWeeks": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "inviteCode", "memberUids", "editorUids", "memberRoles", "memberNames", "adultCount", "childCount", "currency", "useHijri", "createdAt", "updatedAt"]
+    },
+    "HouseholdInvite": {
+      "title": "HouseholdInvite",
+      "description": "Lookup index mapping invite codes to household IDs",
+      "type": "object",
+      "properties": {
+        "householdId": { "type": "string" },
+        "householdName": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["householdId", "householdName", "ownerId", "createdAt"]
+    },
+    "PantryItem": {
+      "title": "PantryItem",
+      "description": "Household food inventory item",
+      "type": "object",
+      "properties": {
+        "householdId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "nameAr": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "category": { "type": "string" },
+        "storageLocation": { "type": "string", "enum": ["FRIDGE", "FREEZER", "PANTRY", "OTHER"] },
+        "quantity": { "type": "number" },
+        "initialQuantity": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "unit": { "type": "string" },
+        "purchaseEpochMs": { "type": "integer" },
+        "expiryEpochMs": { "type": "integer" },
+        "openedEpochMs": { "type": "integer" },
+        "expirySuggested": { "type": "boolean" },
+        "opened": { "type": "boolean" },
+        "pricePaid": { "type": "number" },
+        "brand": { "type": "string" },
+        "notes": { "type": "string" },
+        "barcode": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "FINISHED", "DISCARDED"] },
+        "snoozedUntilEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["householdId", "createdBy", "memberUids", "nameAr", "nameEn", "category", "storageLocation", "quantity", "initialQuantity", "lowStockThreshold", "unit", "purchaseEpochMs", "expirySuggested", "opened", "status", "createdAt", "updatedAt"]
+    },
+    "PantryEvent": {
+      "title": "PantryEvent",
+      "description": "Immutable activity and waste/usage log entry for inventory",
+      "type": "object",
+      "properties": {
+        "householdId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "itemId": { "type": "string" },
+        "itemNameAr": { "type": "string" },
+        "itemNameEn": { "type": "string" },
+        "category": { "type": "string" },
+        "eventType": { "type": "string", "enum": ["ADD", "USE", "FINISH", "DISCARD_WASTE", "MOVE", "FREEZE", "EDIT", "COOK_DEDUCT"] },
+        "deltaQuantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "wasteReason": { "type": "string" },
+        "estimatedCost": { "type": "number" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["householdId", "createdBy", "memberUids", "itemId", "itemNameAr", "itemNameEn", "category", "eventType", "deltaQuantity", "unit", "estimatedCost", "createdAt"]
+    },
+    "ShoppingItem": {
+      "title": "ShoppingItem",
+      "description": "Shared household shopping list item",
+      "type": "object",
+      "properties": {
+        "householdId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "nameAr": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "category": { "type": "string" },
+        "storeSection": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "estimatedPrice": { "type": "number" },
+        "checked": { "type": "boolean" },
+        "source": { "type": "string", "enum": ["MANUAL", "LOW_STOCK", "RECIPE", "MEAL_PLAN"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["householdId", "createdBy", "memberUids", "nameAr", "nameEn", "category", "storeSection", "quantity", "unit", "estimatedPrice", "checked", "source", "createdAt", "updatedAt"]
+    },
+    "PurchaseRecord": {
+      "title": "PurchaseRecord",
+      "description": "Completed shopping trip or grocery receipt record",
+      "type": "object",
+      "properties": {
+        "householdId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "storeName": { "type": "string" },
+        "purchaseEpochMs": { "type": "integer" },
+        "totalAmount": { "type": "number" },
+        "itemCount": { "type": "integer" },
+        "source": { "type": "string", "enum": ["MANUAL", "SHOPPING_TRIP", "OCR_GEMINI", "OCR_DEMO"] },
+        "lineItemsSummary": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["householdId", "createdBy", "memberUids", "storeName", "purchaseEpochMs", "totalAmount", "itemCount", "source", "createdAt"]
+    },
+    "CustomRecipe": {
+      "title": "CustomRecipe",
+      "description": "Household-authored or imported recipe",
+      "type": "object",
+      "properties": {
+        "householdId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "cuisine": { "type": "string" },
+        "servings": { "type": "integer" },
+        "prepMinutes": { "type": "integer" },
+        "tags": { "type": "array" },
+        "ingredients": { "type": "array" },
+        "stepsAr": { "type": "array" },
+        "stepsEn": { "type": "array" },
+        "caloriesPerServing": { "type": "integer" },
+        "favorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["householdId", "createdBy", "memberUids", "titleAr", "titleEn", "cuisine", "servings", "prepMinutes", "tags", "ingredients", "stepsAr", "stepsEn", "caloriesPerServing", "favorite", "createdAt", "updatedAt"]
+    },
+    "MealPlanEntry": {
+      "title": "MealPlanEntry",
+      "description": "Weekly meal calendar slot",
+      "type": "object",
+      "properties": {
+        "householdId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "dayKey": { "type": "string" },
+        "slot": { "type": "string", "enum": ["BREAKFAST", "LUNCH", "DINNER", "SNACK"] },
+        "recipeId": { "type": "string" },
+        "recipeTitleAr": { "type": "string" },
+        "recipeTitleEn": { "type": "string" },
+        "servings": { "type": "integer" },
+        "cooked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["householdId", "createdBy", "memberUids", "dayKey", "slot", "recipeId", "recipeTitleAr", "recipeTitleEn", "servings", "cooked", "createdAt", "updatedAt"]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "Cooked meal log with leftover learning signal for forecasting",
+      "type": "object",
+      "properties": {
+        "householdId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "recipeId": { "type": "string" },
+        "dishTitleAr": { "type": "string" },
+        "dishTitleEn": { "type": "string" },
+        "adultsCount": { "type": "integer" },
+        "teensCount": { "type": "integer" },
+        "childrenCount": { "type": "integer" },
+        "appetiteLevel": { "type": "string", "enum": ["LIGHT", "NORMAL", "HEARTY"] },
+        "guestMode": { "type": "boolean" },
+        "leftoverLevel": { "type": "string", "enum": ["NONE", "LITTLE", "MODERATE", "A_LOT"] },
+        "cookedEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["householdId", "createdBy", "memberUids", "recipeId", "dishTitleAr", "dishTitleEn", "adultsCount", "teensCount", "childrenCount", "appetiteLevel", "guestMode", "leftoverLevel", "cookedEpochMs", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and personal preferences"
+    },
+    "/household_invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/HouseholdInvite" },
+      "description": "Invite code lookup for joining households"
+    },
+    "/households/{householdId}": {
+      "schema": { "$ref": "#/entities/Household" },
+      "description": "Shared household workspaces"
+    },
+    "/households/{householdId}/pantry_items/{itemId}": {
+      "schema": { "$ref": "#/entities/PantryItem" },
+      "description": "Household inventory items"
+    },
+    "/households/{householdId}/pantry_events/{eventId}": {
+      "schema": { "$ref": "#/entities/PantryEvent" },
+      "description": "Immutable inventory activity and waste events"
+    },
+    "/households/{householdId}/shopping_items/{itemId}": {
+      "schema": { "$ref": "#/entities/ShoppingItem" },
+      "description": "Household shared shopping list items"
+    },
+    "/households/{householdId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/PurchaseRecord" },
+      "description": "Purchase and receipt records"
+    },
+    "/households/{householdId}/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/CustomRecipe" },
+      "description": "Household custom recipes"
+    },
+    "/households/{householdId}/meal_plans/{planId}": {
+      "schema": { "$ref": "#/entities/MealPlanEntry" },
+      "description": "Weekly meal calendar slots"
+    },
+    "/households/{householdId}/meal_logs/{logId}": {
+      "schema": { "$ref": "#/entities/MealLog" },
+      "description": "Cooked meal logs and leftover forecasting feedback"
+    }
+  }
+}

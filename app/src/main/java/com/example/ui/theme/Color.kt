@@ -1,0 +1,67 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// QADR AI (قَدْر) — Bright, Sunlit & Lively Daylight Culinary Palette
+// Primary: Radiant Spring Mint / Fresh Emerald (#0AB37D)
+val QadrGreen50 = Color(0xFFE6FDF4)
+val QadrGreen100 = Color(0xFFC2F9E3)
+val QadrGreen200 = Color(0xFF8BF2CB)
+val QadrGreen300 = Color(0xFF4BE4AF)
+val QadrGreen400 = Color(0xFF1AD194)
+val QadrGreen500 = Color(0xFF0AB37D)
+val QadrGreen600 = Color(0xFF079769)
+val QadrGreen700 = Color(0xFF057853)
+val QadrGreen800 = Color(0xFF045A3F)
+val QadrGreen900 = Color(0xFF023E2B)
+
+// Secondary: Joyful Tangerine / Sunny Coral (#FF6D3B)
+val QadrSaffron50 = Color(0xFFFFEFE6)
+val QadrSaffron100 = Color(0xFFFFD8C2)
+val QadrSaffron400 = Color(0xFFFF915C)
+val QadrSaffron500 = Color(0xFFFF6D3B)
+val QadrSaffron700 = Color(0xFFA8360D)
+
+// Tertiary / Accent: Bright Sky Turquoise (#0EA5E9)
+val QadrTeal50 = Color(0xFFE0F7FF)
+val QadrTeal400 = Color(0xFF38BDF8)
+val QadrTeal500 = Color(0xFF0EA5E9)
+val QadrTeal700 = Color(0xFF0369A1)
+
+// Extra Cheerful Category Accents (Pastel container + vibrant foreground)
+val QadrMintGlow = Color(0xFF2DD4BF)
+val QadrSun50 = Color(0xFFFEF9C3)
+val QadrSun500 = Color(0xFFEAB308)
+val QadrBerry50 = Color(0xFFF3E8FF)
+val QadrBerry500 = Color(0xFF9333EA)
+
+// Status Colors (Bright, lively & color-blind safe with icons & labels)
+val QadrDanger50 = Color(0xFFFFE6EB)
+val QadrDanger500 = Color(0xFFF43F5E)
+val QadrDangerDark = Color(0xFFFB7185)
+
+val QadrSuccess50 = Color(0xFFDCFCE7)
+val QadrSuccess500 = Color(0xFF10B981)
+val QadrSuccessDark = Color(0xFF34D399)
+
+// Light Mode Surfaces (Airy, sunlit porcelain-mint — crisp and joyful)
+val WarmCreamBg = Color(0xFFF3FCF8)
+val WarmSurface = Color(0xFFFFFFFF)
+val LightSurfaceLow = Color(0xFFF7FEFB)
+val LightSurfaceContainer = Color(0xFFECF9F3)
+val LightSurfaceHigh = Color(0xFFE2F5ED)
+val LightSurfaceHighest = Color(0xFFD5EFE4)
+val WarmSurfaceVariant = Color(0xFFE3F6EE)
+val WarmOutline = Color(0xFFB3E3D0)
+val WarmOutlineVariant = Color(0xFFD7F2E7)
+val CharcoalText = Color(0xFF0F2D24)
+val StoneSubtext = Color(0xFF436A5F)
+
+// Dark Mode (Luminous twilight-teal for optional dark preference)
+val DarkBg = Color(0xFF0F1D19)
+val DarkSurface = Color(0xFF162722)
+val DarkSurfaceElevated = Color(0xFF1F352E)
+val DarkSurfaceHighest = Color(0xFF28443C)
+val DarkOutline = Color(0xFF3A5C51)
+val DarkText = Color(0xFFF2FBF7)
+val DarkSubtext = Color(0xFFB4D3C8)

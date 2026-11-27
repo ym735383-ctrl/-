@@ -1,0 +1,6 @@
+{
+  "name": "QADR AI",
+  "description": "Smart household food inventory, meal-quantity forecasting, and food-waste reduction platform",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
